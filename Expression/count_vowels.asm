@@ -1,0 +1,69 @@
+;8086 PROGRAM: COUNT NUMBER OF VOWELS IN GIVEN LINE OF A TEXT/SENTENCE
+.MODEL SMALL
+ 
+.STACK 100H 
+          
+.DATA
+  STRING DB "i am an honest$"
+  MSG1   DB 10,13,"Number of vowels are: $"
+ 
+.CODE
+MAIN PROC
+  MOV AX, @DATA
+  MOV DS, AX
+
+  MOV DX, OFFSET MSG1
+  MOV AH, 09H
+  INT 21H
+
+  MOV SI, OFFSET STRING  
+  MOV BL, 00        ; vowel counter
+ 
+BACK:
+  MOV AL, [SI]
+  CMP AL,'$'
+  JE FINAL
+
+  CMP AL,'A'
+  JE COUNT
+  CMP AL,'E'
+  JE COUNT
+  CMP AL,'I'
+  JE COUNT
+  CMP AL,'O'
+  JE COUNT
+  CMP AL,'U'
+  JE COUNT
+
+  CMP AL,'a'
+  JE COUNT
+  CMP AL,'e'
+  JE COUNT
+  CMP AL,'i'
+  JE COUNT
+  CMP AL,'o'
+  JE COUNT
+  CMP AL,'u'
+  JE COUNT
+
+  INC SI
+  JMP BACK
+
+COUNT:
+  INC BL
+  INC SI
+  JMP BACK
+
+FINAL:
+  ; Convert number ? ASCII
+  ADD BL, 30H
+
+  MOV AH, 02H
+  MOV DL, BL
+  INT 21H           ; print vowel count
+
+  MOV AH, 4CH
+  INT 21H
+
+MAIN ENDP
+END MAIN
